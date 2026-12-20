@@ -1,8 +1,8 @@
 diff --git a/engine/src/build/config/compiler/BUILD.gn b/engine/src/build/config/compiler/BUILD.gn
-index 2d5e0e0ccbc..925c7478456 100644
+index 2d5e0e0ccbc..75c5d83560c 100644
 --- a/engine/src/build/config/compiler/BUILD.gn
 +++ b/engine/src/build/config/compiler/BUILD.gn
-@@ -402,6 +402,18 @@ config("compiler") {
+@@ -402,6 +402,25 @@ config("compiler") {
        ldflags += [ "--target=aarch64-linux-gnu" ]
        cflags += [ "-DBORINGSSL_CLANG_SUPPORTS_DOT_ARCH" ]
      }
@@ -17,6 +17,13 @@ index 2d5e0e0ccbc..925c7478456 100644
 +      cflags += [ "-Wno-error=sign-compare" ]
 +      # musl has no strtoll_l/strtoull_l.
 +      cflags += [ "-DFLATBUFFERS_LOCALE_INDEPENDENT=0" ]
++      # The Fuchsia clang defaults to libc++/libunwind, which musl armv7 does
++      # not provide. The engine's own libc++ objects are linked explicitly.
++      ldflags += [
++        "-rtlib=libgcc",
++        "-unwindlib=libgcc",
++        "-nostdlib++",
++      ]
 +    }
    }
  
