@@ -59,6 +59,10 @@ class Target {
       flutter: 'linux-arm64',
     ),
     Target(
+      rust: 'armv7-unknown-linux-musleabihf',
+      flutter: 'linux-arm',
+    ),
+    Target(
       rust: 'x86_64-apple-darwin',
       darwinPlatform: 'macosx',
       darwinArch: 'x86_64',

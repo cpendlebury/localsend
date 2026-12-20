@@ -6,6 +6,14 @@ set(EPHEMERAL_DIR "${CMAKE_CURRENT_SOURCE_DIR}/ephemeral")
 # Configuration provided via flutter tool.
 include(${EPHEMERAL_DIR}/generated_config.cmake)
 
+# Nura OS armv7 port: the Flutter tool does not know the "linux-arm" target
+# platform, so the Dart/AOT assembly step is run against the host Linux
+# artifacts while the native CMake build is cross-compiled for armv7.
+# FLUTTER_TARGET_PLATFORM remains "linux-arm" for plugins such as cargokit.
+if(NOT FLUTTER_ASSEMBLE_TARGET_PLATFORM)
+  set(FLUTTER_ASSEMBLE_TARGET_PLATFORM "${FLUTTER_TARGET_PLATFORM}")
+endif()
+
 # TODO: Move the rest of this into files in ephemeral. See
 # https://github.com/flutter/flutter/issues/57146.
 
