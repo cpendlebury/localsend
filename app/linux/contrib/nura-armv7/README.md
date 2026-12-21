@@ -215,6 +215,23 @@ The package installs the bundle under `/usr/lib/localsend` with
 Removal: `sudo apk del localsend`. User data under
 `~/.local/share/localsend` (or the app's config directory) is preserved.
 
+### Firewall
+
+Nura OS ships a default-deny nftables ruleset. LocalSend needs TCP and UDP
+port 53317. Create `/etc/nftables.d/50_localsend.nft`:
+
+```
+table inet filter {
+	chain input {
+		tcp dport 53317 accept comment "accept LocalSend"
+		udp dport 53317 accept comment "accept LocalSend discovery"
+	}
+}
+```
+
+and load it with `sudo nft -f /etc/nftables.d/50_localsend.nft` (the main
+`/etc/nftables.nft` includes `/etc/nftables.d/*.nft` at boot).
+
 ## Known issues
 
 - This is an out-of-tree port: Flutter does not support Linux armv7 or musl.
