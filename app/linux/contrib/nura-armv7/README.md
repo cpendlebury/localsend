@@ -203,16 +203,16 @@ Result: `localsend-1.19.2-r0.apk`. Verify with
 ```sh
 scp localsend-1.19.2-r0.apk localsend.rsa.pub groupernura:/tmp/
 ssh groupernura
-doas mkdir -p /etc/apk/keys
-doas cp /tmp/localsend.rsa.pub /etc/apk/keys/
-doas apk add /tmp/localsend-1.19.2-r0.apk
+sudo mkdir -p /etc/apk/keys
+sudo cp /tmp/localsend.rsa.pub /etc/apk/keys/
+sudo apk add /tmp/localsend-1.19.2-r0.apk
 ```
 
-Or, without adding the key, `doas apk add --allow-untrusted ...`.
+Or, without adding the key, `sudo apk add --allow-untrusted ...`.
 The package installs the bundle under `/usr/lib/localsend` with
 `/usr/bin/localsend` as the launcher.
 
-Removal: `doas apk del localsend`. User data under
+Removal: `sudo apk del localsend`. User data under
 `~/.local/share/localsend` (or the app's config directory) is preserved.
 
 ## Known issues
@@ -221,7 +221,7 @@ Removal: `doas apk del localsend`. User data under
 - EGL logs a DRI3 warning and falls back to slower rendering on the Tegra 3.
 - `WakelockPlusLinuxPlugin.toggle` throws a non-fatal exception when a
   transfer completes; the file is still saved correctly.
-- The APK is not installed automatically here: the tablet's `doas`
+- The APK is not installed automatically here: the tablet's `sudo`
   requires a password.
 - 1 GB RAM means the UI is usable but not fast; release AOT is required.
 - Multicast discovery depends on the access point; a loopback transfer was
